@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),B=$('#board'),c=B.getContext('2d'),C=$('#chart'),g=C.getContext('2d'),nav=$('nav'),alg=['DFS','BFS','UCS','A*','A* ngược'],names=['Tìm kiếm','Đa tác tử','Học tăng cường','Học máy','Mở rộng'],titles=['Tìm đường trong mê cung','Thu thập sao và tránh đối thủ','Học đường đi trong Gridworld','Nhận dạng chữ số viết tay','Tìm đường trên lưới có trọng số'],tips=['Chọn một ô trống để đổi đích. Theo dõi thứ tự duyệt và đường đi sau khi tìm thấy đích.','Tác tử xanh chọn nước đi trước. Đối thủ đỏ di chuyển ngẫu nhiên sau mỗi lượt.','Theo dõi cách phần thưởng thay đổi giá trị của từng hành động qua nhiều lượt học.','Vẽ một chữ số từ 0 đến 9 vào khung tối. Mạng MLP dự đoán ngay trên thiết bị.','Chọn kích thước và seed. Nhấn vào hàng hoặc cột biểu đồ để xem lại từng thuật toán.']
+const $=s=>document.querySelector(s),B=$('#board'),c=B.getContext('2d'),C=$('#chart'),g=C.getContext('2d'),nav=$('nav'),alg=['DFS','BFS','UCS','A*','A* ngược'],names=['Tìm kiếm','Đa tác tử','Học tăng cường','Học máy','Mở rộng'],titles=['Tìm đường trong mê cung','Ăn chấm và tránh đối thủ','Học đường đi trong Gridworld','Nhận dạng chữ số viết tay','Tìm đường trên lưới có trọng số'],tips=['Chọn một ô trống để đổi đích. Theo dõi thứ tự duyệt và đường đi sau khi tìm thấy đích.','Tác tử vàng chọn nước đi trước. Đối thủ đỏ di chuyển ngẫu nhiên sau mỗi lượt.','Theo dõi cách phần thưởng thay đổi giá trị của từng hành động qua nhiều lượt học.','Vẽ một chữ số từ 0 đến 9 vào khung tối. Mạng MLP dự đoán ngay trên thiết bị.','Chọn kích thước và seed. Nhấn vào hàng hoặc cột biểu đồ để xem lại từng thuật toán.']
 let tab,n,w,h,G,start,end,idx,clock,frame,runs,S,P,E,stars,turn,nodes,state,Q,V,ep,steps,rew,metric=2,pen=false
 const put=(id,s)=>$('#'+id).textContent=s,options=(id,arr)=>'<select id="'+id+'" aria-label="'+id+'">'+arr.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select>',val=id=>+$('#'+id).value
 function stop(){clearTimeout(clock);clock=null;put('play','▶ Chạy')}
@@ -11,8 +11,8 @@ function openTab(i){
  if(i===4)$('#method').onchange=selectRun
  for(let el of document.querySelectorAll('#choices select'))if(!el.onchange)el.onchange=init
  $('#controls').hidden=i===3;C.hidden=false;C.style.display=[1,2].includes(i)?'none':'block'
- put('legend',['🟢 Xuất phát　🟠 Đích　🟦 Đã duyệt　🟡 Đường đi','● Xanh ngọc · tác tử　◆ Đỏ · đối thủ　★ Vàng · mục tiêu','Q trên, phải, dưới, trái theo vị trí trong ô · Mũi tên chỉ hành động tốt nhất','Ảnh được căn giữa và thu về 28 × 28 pixel trước khi dự đoán.','Ô tối là vật cản · Ô càng cam chi phí càng cao · Đường vàng là lời giải'][i])
- put('head',['Tiến trình tìm kiếm','Trạng thái ván','Tiến trình học','Dự đoán của MLP','Tiến trình tìm kiếm'][i]);init()
+ put('legend',['Chấm trắng · đích　Đỏ · đã duyệt　Vàng · đường đi','Vàng · tác tử　Đỏ · đối thủ　Chấm trắng · thức ăn','Q trên, phải, dưới, trái theo vị trí trong ô · Mũi tên chỉ hành động tốt nhất','Ảnh được căn giữa và thu về 28 × 28 pixel trước khi dự đoán.','Ô tối là vật cản · Ô xanh càng đậm chi phí càng cao · Đường đỏ là lời giải'][i])
+ put('head',['Tiến trình tìm kiếm','Trạng thái ván','Tiến trình học','Dự đoán của MLP','Tiến trình tìm kiếm'][i]);init();gallery()
 }
 function init(){
  stop();$('#results').innerHTML='';put('stats','');B.style.maxWidth=tab===3?'380px':'100%';B.width=840;B.height=tab===3||tab===4?840:540
@@ -20,13 +20,9 @@ function init(){
  if(tab===3){pen=false;put('stats','Đang chờ nét vẽ…');put('note','Độ chính xác trên 5.000 ảnh validation MNIST qua 12 epoch.');plot(acc,acc.map((_,i)=>i+1),94);return}
  w=[25,11,5,0,0][tab];h=[15,7,4,0,0][tab]
  if(tab===4){w=h=[31,61,91][val('size')];G=Array.from(maps[val('size')*5+val('seed')],Number)}
- else if(tab===0){
- G=Array(w*h).fill(0);let stack=[w+1],r=188;G[w+1]=1
- while(stack.length){let a=stack.at(-1),b=around(a).map(x=>2*x-a).filter(x=>x>w&&x<w*(h-1)&&x%w>0&&x%w<w-1&&!G[x]);if(!b.length){stack.pop();continue}let t=b[(r=r*16807%2147483647)%b.length];G[t]=G[(a+t)/2]=1;stack.push(t)}
- for(let a=2*w+2;a<w*(h-2);a+=7)if(a%w&&a%w<w-1)G[a]=1
- }else if(tab===1){G=Array.from('11111111111'+'10110110101'+'11111111111'+'11001010011'+'11111111111'+'10101110101'+'11111111111',Number);P=0;E=76;stars=[10,66,38,24,52];put('note','Minimax và Alpha-Beta giả định đối thủ chọn tình huống xấu nhất. Expectimax lấy trung bình các nước đi có thể.')}
+ else if(tab<2){maze();if(tab===1)put('note','Minimax và Alpha-Beta giả định đối thủ chọn tình huống xấu nhất. Expectimax lấy trung bình các nước đi có thể.')}
  else{G=Array(20).fill(1);G[6]=G[11]=0;P=15;ep=steps=0;Q=G.map(()=>[0,0,0,0]);V=G.map(()=>0);for(let k=0;k<40;k++)V=G.map((_,a)=>terminal(a)||!G[a]?0:Math.max(...moves(a).map(b=>reward(b)+.9*V[b])));put('note','Đích +1 · Bẫy −1 · Mỗi bước −0,04. γ = 0,9 và α = 0,4. Chế độ tối ưu tính bằng Value Iteration với chuyển động xác định.')}
- start=tab===4?0:w+1;end=G.length-1-start
+ start=tab===4?0:P;end=tab===0?stars[0]:G.length-1
  if(tab===0){window.reachable=new Set([start]);for(let a of reachable)moves(a).forEach(b=>reachable.add(b));G=G.map((v,i)=>reachable.has(i)?v:0)}if(tab===0||tab===4)compare();else draw()
 }
 function around(a){return [a%w<w-1?a+1:-1,a+w<G.length?a+w:-1,a%w?a-1:-1,a>=w?a-w:-1].filter(x=>x>=0)}
@@ -80,27 +76,26 @@ function game(){
  return z}
  let best=-Infinity,next=P
  for(let x of moves(P)){let r=visit(x,E,stars.filter(t=>t!==x),val('depth')+1,false,best,Infinity);if(r>best){best=r;next=x}}
- P=next;stars=stars.filter(t=>t!==P);turn++
+ heading=Math.atan2(Math.floor(next/w)-Math.floor(P/w),next%w-P%w);P=next;stars=stars.filter(t=>t!==P);turn++
  if(P!==E&&stars.length){let M=moves(E);E=M[Math.floor(Math.random()*M.length)]}
- state=P===E?'Bị bắt':!stars.length?'Đã thu hết sao':turn>=100?'Hết lượt':''
+ state=P===E?'Bị bắt':!stars.length?'Đã ăn hết chấm':turn>=100?'Hết lượt':''
 }
-function draw(){
+function draw(){if(tab<2)return arcade()
  let dx=840/w,dy=B.height/h,X=a=>(a%w+.5)*dx,Y=a=>(Math.floor(a/w)+.5)*dy
  function cell(a,color){c.fillStyle=color;let t=tab===4?0:1;c.fillRect(X(a)-dx/2+t,Y(a)-dy/2+t,dx-2*t,dy-2*t)}
  function dot(a,color,r){c.fillStyle=color;c.beginPath();c.arc(X(a),Y(a),r,0,7);c.fill()}
  function label(a,t,color,size,x=0,y=0){c.font='bold '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(t,X(a)+x,Y(a)+y)}
- c.fillStyle='#102039';c.fillRect(0,0,840,B.height)
- G.forEach((v,a)=>{if(v)cell(a,tab===4?['','#eef6f6','#c1dad2','#f8cf97','#efa369','','','','#c66c45'][v]:tab===0?'#e7eef5':'#233952')})
- if(tab===1){stars.forEach(a=>label(a,'★','#ffcc62',43));dot(P,'#40dfc5',23);label(E,'◆','#ff706f',58);put('stats',(state||'Lượt '+turn)+'\nCòn '+stars.length+' sao · '+nodes+' nút xét lượt này')}
- else if(tab===2){
+ c.fillStyle=tab===4?'#243044':'#808080';c.fillRect(0,0,840,B.height)
+ if(tab===4)G.forEach((v,a)=>cell(a,['#243044','#f6f4e9','#dde6ce','#b1c5af','#709785','','','','#4b6766'][v]))
+ if(tab===2){
  G.forEach((v,a)=>{if(!v)return;if(terminal(a)){cell(a,a===4?'#098573':'#bf4758');label(a,a===4?'+1':'−1','white',34);return}
- let ar=values(a),j=ar.indexOf(Math.max(...ar));ar.forEach((x,i)=>{if(isFinite(x))label(a,x.toFixed(2),'#c8d9e5',17,[0,56,0,-56][i],[-46,0,46,0][i])});if(P===a)dot(a,'#0b887b',25);label(a,'↑→↓←'[j],'white',29)})
+ let ar=values(a),j=ar.indexOf(Math.max(...ar));gridQ(a,ar);ar.forEach((x,i)=>{if(isFinite(x))label(a,x.toFixed(2),'white',17,[0,56,0,-56][i],[-46,0,46,0][i])});if(P===a)dot(a,'#1656cf',25);label(a,'↑→↓←'[j],'white',29)})
  put('stats','Lượt hoàn tất '+ep+' · '+turn+' bước\n'+(state||'Đang ở ô '+(P+1)))}
  else{
- for(let j=0;j<frame;j++)cell(S.order[j],'#65b3dd')
- if(frame===S.order.length){c.strokeStyle='#ffbd21';c.lineWidth=Math.max(4,dx*.32);c.lineJoin='round';c.beginPath();S.path.forEach(a=>c.lineTo(X(a),Y(a)));c.stroke()}
+ if(frame<S.order.length)for(let j=0;j<frame;j++)cell(S.order[j],'#3495ca88')
+ if(frame===S.order.length){c.strokeStyle='#b93714';c.lineWidth=Math.max(4,dx*.32);c.lineJoin='round';c.beginPath();S.path.forEach(a=>c.lineTo(X(a),Y(a)));c.stroke()}
  else cell(S.order[frame],'#50dbbf')
- dot(start,'#009776',Math.max(5,dx*.34));dot(end,'#f26b32',Math.max(5,dx*.34))
+ dot(start,'#f26b32',Math.max(5,dx*.34));dot(end,'#f26b32',Math.max(5,dx*.34))
  put('stats',alg[idx]+' · '+frame+' / '+S.order.length+' nút\n'+(frame===S.order.length?'Đến đích · Chi phí '+S.cost:'Đang duyệt mê cung'))}
 }
 function advance(batch=1){
@@ -117,7 +112,7 @@ $('#speed').oninput=()=>put('rate',val('speed')+'/10')
 $('#step').onclick=()=>{stop();advance()}
 $('#reset').onclick=()=>tab===0||tab===4?selectRun():init()
 function point(e){return [e.offsetX*B.width/B.clientWidth,e.offsetY*B.height/B.clientHeight]}
-B.onpointerdown=e=>{let [x,y]=point(e);if(tab===0){let a=Math.floor(y*h/B.height)*w+Math.floor(x*w/840);if(G[a]&&a!==start&&reachable.has(a)||a===end){stop();end=a;compare()}return}
+B.onpointerdown=e=>{let [x,y]=point(e);if(tab===0){let a=Math.floor(y*w/840)*w+Math.floor(x*w/840);if(G[a]&&a!==start&&reachable.has(a)||a===end){stop();end=a;compare()}return}
  if(tab!==3)return;B.setPointerCapture(e.pointerId);pen=true;c.lineWidth=55;c.lineCap='round';c.strokeStyle='white';c.beginPath();c.moveTo(x,y);c.lineTo(x+.1,y);c.stroke()}
 B.onpointermove=e=>{if(pen){c.lineTo(...point(e));c.stroke()}}
 B.onpointerup=B.onpointercancel=()=>{if(!pen)return;pen=false
@@ -128,3 +123,4 @@ B.onpointerup=B.onpointercancel=()=>{if(!pen)return;pen=false
  for(let l=0;l<6;l+=2)z=weights[l+1].map((bias,i)=>{for(let j=0;j<z.length;j++)bias+=z[j]*weights[l][i*z.length+j];return l===4?bias:Math.max(0,bias)})
  let m=Math.max(...z);put('stats','Chữ số '+z.indexOf(m)+' · '+(100/z.reduce((s,v)=>s+Math.exp(v-m),0)).toFixed(1)+'% xác suất mô hình')}
 openTab(0)
+
