@@ -1,5 +1,9 @@
 # CS188 · Bài tập lớn môn Cơ sở Trí tuệ nhân tạo
 
+[**🚀 Chạy demo trực tuyến**](https://phanmautuyen.github.io/CS188-projects/) · [Mã nguồn web](docs/)
+
+Bản mô phỏng JavaScript chạy trên trình duyệt, gồm tìm đường, đa tác tử, Gridworld, nhận dạng chữ số và 15 bản đồ có trọng số. Để bật liên kết, chủ kho chọn Settings → Pages → Deploy from a branch → main → /docs → Save.
+
 [Báo cáo Word](Bao-cao-CS188.docx) · [Nhật ký kiểm thử](logs/) · [Dữ liệu thí nghiệm](extension/results.csv) · [Đề bài UC Berkeley](https://inst.eecs.berkeley.edu/~cs188/sp26/projects/)
 
 Dự án dùng Pacman và Gridworld để khảo sát các thuật toán tìm kiếm, ra quyết định và học tăng cường. Phần học máy triển khai các mô hình bằng PyTorch. Phần mở rộng so sánh chi phí đường đi và số trạng thái mà mỗi thuật toán mở rộng trên lưới có trọng số.
