@@ -1,20 +1,20 @@
-# ALLINTHREE | MÔ PHỎNG
+# ALLINTHREE | Bài tập lớn môn Cơ sở Trí tuệ nhân tạo
 
-## [🚀 NHẤN VÀO ĐÂY ĐỂ CHẠY DEMO TRỰC TUYẾN](https://phanmautuyen.github.io/CS188-projects/)
+Thưa thầy,
 
-*Trải nghiệm các thuật toán ngay trên trình duyệt, không cần tải mã nguồn hay cài đặt Python.*
+Nhóm ALLINTHREE chúng em xin gửi thầy bài tập lớn dựa trên bộ bài tập CS188 của UC Berkeley. Ngoài báo cáo và mã nguồn Python, nhóm em có làm thêm một trang web để thầy có thể xem từng bước chạy của thuật toán mà không cần cài Python.
 
-Chọn một trong năm mục để thử tìm đường, quan sát các tác tử, học với Gridworld, vẽ chữ số hoặc so sánh thuật toán trên 15 bản đồ có trọng số.
+## [🚀 Mời thầy xem và chạy thử bản mô phỏng](https://phanmautuyen.github.io/CS188-projects/)
 
-### CS188 · Bài tập lớn môn Cơ sở Trí tuệ nhân tạo
+Thầy có thể thử chọn **Tìm kiếm**, nhấn **Từng bước** rồi đổi từ BFS sang A* để xem hai thuật toán duyệt mê cung khác nhau thế nào. Ở mục **Học máy**, thầy có thể tự viết một chữ số để xem mô hình dự đoán.
 
 [Mã nguồn web](docs/) · [Báo cáo Word](Bao-cao-CS188.docx) · [Nhật ký kiểm thử](logs/) · [Dữ liệu thí nghiệm](extension/results.csv) · [Đề bài UC Berkeley](https://inst.eecs.berkeley.edu/~cs188/sp26/projects/)
 
-Dự án dùng Pacman và Gridworld để khảo sát các thuật toán tìm kiếm, ra quyết định và học tăng cường. Phần học máy triển khai các mô hình bằng PyTorch. Phần mở rộng so sánh chi phí đường đi và số trạng thái mà mỗi thuật toán mở rộng trên lưới có trọng số.
+Trong ba project đầu, nhóm em dùng Pacman và Gridworld để tìm hiểu cách tác tử tìm đường, xử lý khi gặp đối thủ và học từ phần thưởng. Ở Project 5, chúng em dùng PyTorch để huấn luyện các mô hình học máy. Từ bài toán tìm đường ở Project 1, nhóm em thử thay đổi chi phí di chuyển trên 15 bản đồ. **Nếu mỗi ô có chi phí di chuyển khác nhau, đường ít bước nhất có còn là đường ít tốn kém nhất không?**
 
 ## Kết quả và mã nguồn
 
-Mỗi dòng liên kết đến thư mục chạy và log của lần chấm cục bộ. Có thể xem kết quả trực tiếp trong log hoặc chạy lại theo hướng dẫn bên dưới.
+Nhóm em sắp xếp các project theo thứ tự từng chương trong báo cáo. Thầy có thể nhấn vào tên project để xem mã nguồn hoặc nhấn vào số điểm để xem kết quả nhóm em chạy trên máy.
 
 | Chương báo cáo | Thư mục | Nội dung | Điểm trong log |
 |---|---|---|---:|
@@ -24,11 +24,11 @@ Mỗi dòng liên kết đến thư mục chạy và log của lần chấm cụ
 | 4 | [Project 5 · Machine Learning](machinelearning/machinelearning/) | Perceptron, hồi quy, MLP, RNN, CNN, attention | [25/25](logs/ml-headless.log) |
 | 5 | [Phần mở rộng](extension/) | 15 bản đồ × 5 cấu hình tìm kiếm | [75 kết quả](extension/results.csv) |
 
-**Điểm thưởng** nằm ở Q7 của Project 1 (5/4) và Q4 của Project 3 (1/0). Đây là điểm do autograder cục bộ ghi nhận. Xem thêm [lần kiểm tra riêng Q3 của Project 3](logs/reinforcement-q3-cap-nhat.log).
+Hai project có điểm trên 25 vì bộ chấm tự động (autograder) tính thêm điểm thưởng ở Q7 của Project 1 (5/4) và Q4 của Project 3 (1/0). Nhóm em cũng lưu riêng [kết quả kiểm tra lại Q3 của Project 3](logs/reinforcement-q3-cap-nhat.log).
 
-## Tải và thiết lập trên Windows
+## Cách chạy mã nguồn Python trên Windows
 
-Chọn **Code → Download ZIP** trên GitHub rồi giải nén, hoặc dùng Git trong PowerShell.
+Nếu thầy muốn chạy lại bài trên máy, thầy có thể chọn **Code → Download ZIP** rồi giải nén hoặc dùng hai lệnh sau trong PowerShell.
 
 ```powershell
 git clone https://github.com/phanmautuyen/CS188-projects.git
@@ -53,7 +53,7 @@ $env:OPENBLAS_NUM_THREADS = "1"
 
 ## Chạy autograder
 
-Mỗi khối lệnh bắt đầu và kết thúc tại thư mục gốc. Có thể chạy từng project độc lập. Đọc điểm từng câu và dòng `Total` cuối mỗi lần chạy, rồi đối chiếu với log trong bảng trên.
+Mỗi project có thể chạy riêng. Các nhóm lệnh dưới đây đều bắt đầu và kết thúc ở thư mục gốc. Cuối mỗi lần chạy, autograder hiển thị điểm từng câu và tổng điểm ở dòng `Total` để thầy tiện đối chiếu với bảng trên.
 
 ### Project 1 · Search
 
@@ -108,7 +108,7 @@ Pop-Location
 
 Các lần huấn luyện có thể cho kết quả khác nhau. Trong [100 lần kiểm tra CNN với seed từ 0 đến 99](logs/q5-seeds.csv), cả 100 lần đều đạt 3/3, độ chính xác trung bình là 96,98%. Theo cách chia dữ liệu trong [backend.py](machinelearning/machinelearning/backend.py), cả 50 ảnh chấm Q5 đều thuộc 200 ảnh huấn luyện. Vì vậy, không thể dùng hai tỷ lệ ở Q3 và Q5 để kết luận mô hình nào tốt hơn trên ảnh mới.
 
-## Demo trực quan
+## Chạy thử Pacman và Gridworld trên máy
 
 Các lệnh trong mỗi khối chạy lần lượt. Để chỉ xem một demo, giữ hai dòng chuyển thư mục và dòng lệnh tương ứng. Có thể thêm `-q` vào cuối lệnh Pacman hoặc `-t -q` vào cuối lệnh Gridworld để chạy không cần cửa sổ đồ họa.
 
@@ -123,7 +123,7 @@ Push-Location .\search\search
 Pop-Location
 ```
 
-Quan sát chi phí đường đi và số nút mở rộng trong Terminal. Trên `mediumMaze`, BFS và A* đều tìm được đường có chi phí 68. Trong lần kiểm tra, A* mở rộng 221 nút, còn BFS mở rộng 269 nút.
+Khi chạy trên cùng mê cung `mediumMaze`, nhóm em thấy BFS và A* đều tìm được đường có chi phí 68. Điểm khác biệt nằm ở số nút cần mở rộng. BFS mở rộng 269 nút, còn A* chỉ mở rộng 221 nút.
 
 ### So sánh tác tử trên cùng bản đồ
 
@@ -135,7 +135,7 @@ Push-Location .\multiagent\multiagent
 Pop-Location
 ```
 
-Cả ba tác tử dùng độ sâu 2. Tùy chọn `-f` cố định seed để dễ chạy lại. So sánh quyết định của Pacman khi ma đến gần và điểm cuối ván.
+Để dễ so sánh, nhóm em đặt độ sâu bằng 2 cho cả ba tác tử và dùng `-f` để cố định seed. Khi chạy thử, thầy có thể quan sát cách Pacman chọn hướng đi lúc ma đến gần và so sánh điểm cuối ván.
 
 ### Quan sát Q-Learning trong Gridworld
 
@@ -145,9 +145,9 @@ Push-Location .\reinforcement\reinforcement
 Pop-Location
 ```
 
-Theo dõi giá trị Q của từng hành động qua 10 lượt học. Đổi `-k 10` thành `-k 100` để quan sát quá trình học lâu hơn.
+Ví dụ trên cho thấy giá trị Q của từng hành động thay đổi qua 10 lượt học. Thầy có thể đổi `-k 10` thành `-k 100` để xem tác tử học tiếp như thế nào.
 
-## Tái lập thí nghiệm trong báo cáo
+## Cách chạy lại các thí nghiệm trong báo cáo
 
 ### Chương 4 · Kiến trúc và siêu tham số MLP
 
@@ -155,7 +155,7 @@ Theo dõi giá trị Q của từng hành động qua 10 lượt học. Đổi `
 & $py machinelearning/machinelearning/project5_mnist_trials.py
 ```
 
-Đối chiếu cột `dev_accuracy_pct` với [kết quả năm cấu hình](logs/project5_mnist_trials.csv) và Bảng 4.1. Đây là độ chính xác trên tập validation. Bảng 4.2 dùng kết quả kiểm tra của autograder.
+Ở Bảng 4.1, nhóm em dùng độ chính xác trên tập validation, tương ứng với cột `dev_accuracy_pct` trong [kết quả của năm cấu hình](logs/project5_mnist_trials.csv). Bảng 4.2 ghi kết quả kiểm tra của autograder.
 
 ### Chương 4 · Character-GPT tùy chọn
 
@@ -187,3 +187,5 @@ Hai lệnh ghi kết quả mới vào các đường dẫn riêng để giữ ng
 ## Nguồn học liệu
 
 Mã khung, dữ liệu và autograder thuộc [UC Berkeley CS188, Spring 2026](https://inst.eecs.berkeley.edu/~cs188/sp26/projects/). Các tệp nguồn giữ nguyên thông báo bản quyền và điều kiện sử dụng của [Berkeley AI](https://ai.berkeley.edu/).
+
+Nhóm ALLINTHREE chúng em cảm ơn thầy đã dành thời gian xem bài. Chúng em mong nhận được góp ý của thầy để hoàn thiện bài làm ạ.
